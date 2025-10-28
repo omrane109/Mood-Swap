@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced color palette with richer, more sophisticated tones */
+  --background: #f0f7f8;
+  --foreground: #2d3748;
+  --card: #ffffff;
+  --card-foreground: #2d3748;
+  --popover: #ffffff;
+  --popover-foreground: #2d3748;
+  --primary: #6eb5ba;
+  --primary-foreground: #ffffff;
+  --secondary: #d4e8e6;
+  --secondary-foreground: #2d3748;
+  --muted: #e8f2f1;
+  --muted-foreground: #64748b;
+  --accent: #f4b5b3;
+  --accent-foreground: #2d3748;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #d4e8e6;
+  --input: #f0f7f8;
+  --ring: #6eb5ba;
+  --chart-1: #6eb5ba;
+  --chart-2: #f4b5b3;
+  --chart-3: #ffd97d;
+  --chart-4: #d4e8e6;
+  --chart-5: #9ec9cd;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2d3748;
+  --sidebar-primary: #6eb5ba;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4b5b3;
+  --sidebar-accent-foreground: #2d3748;
+  --sidebar-border: #d4e8e6;
+  --sidebar-ring: #6eb5ba;
+}
+
+.dark {
+  --background: #0a1628;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #5a9ca1;
+  --primary-foreground: #0a1628;
+  --secondary: #1e3a38;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e3a38;
+  --muted-foreground: #94a3b8;
+  --accent: #c89593;
+  --accent-foreground: #0a1628;
+  --destructive: #f87171;
+  --destructive-foreground: #0a1628;
+  --border: #1e3a38;
+  --input: #1e293b;
+  --ring: #5a9ca1;
+  --chart-1: #5a9ca1;
+  --chart-2: #c89593;
+  --chart-3: #f4c96d;
+  --chart-4: #1e3a38;
+  --chart-5: #7a9fa3;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #5a9ca1;
+  --sidebar-primary-foreground: #0a1628;
+  --sidebar-accent: #c89593;
+  --sidebar-accent-foreground: #0a1628;
+  --sidebar-border: #1e3a38;
+  --sidebar-ring: #5a9ca1;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, #f0f7f8 0%, #e8f2f1 25%, #d4e8e6 50%, #e8f2f1 75%, #f0f7f8 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Added custom animations for MoodSnap */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes mesh-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  animation: gradient-shift 6s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-mesh {
+  animation: mesh-gradient 15s ease infinite;
+  background-size: 200% 200%;
+}
